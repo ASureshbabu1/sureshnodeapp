@@ -1,0 +1,19 @@
+{
+  "name": "sample-node-ci",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest --ci --reporters=default --reporters=jest-junit",
+    "start": "node index.js"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "jest-junit": "^13.0.0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  },
+  "jest-junit": {
+    "output": "junit.xml"
+  }
+}

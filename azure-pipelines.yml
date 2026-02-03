@@ -1,0 +1,34 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+  displayName: 'Use Node 18'
+
+- script: |
+    npm install
+  displayName: 'Install dependencies'
+
+- script: |
+    npm test --silent
+  displayName: 'Run tests'
+
+- task: PublishTestResults@2
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: '**/junit.xml'
+    failTaskOnFailedTests: true
+  displayName: 'Publish JUnit Test Results'
+
+- script: |
+    echo "Build/Package step - placeholder"
+  displayName: 'Package'
+
+- script: |
+    echo "Deploy step - add real deploy steps here (e.g., Azure Web App)"
+  displayName: 'Deploy (placeholder)'
